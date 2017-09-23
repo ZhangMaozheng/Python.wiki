@@ -24,7 +24,7 @@ print f1(5)
 ```
 ### Python内置的@语法就是为了简化装饰器调用
 ```
-@new_fn
-def f1(x):
-  return x*2
+@new_fn                                 def f1(x):
+def f1(x):               =>               return x*2
+  return x*2                            f1 = new_fn(f1)
 ```
