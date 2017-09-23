@@ -28,3 +28,5 @@ print f1(5)
 def f1(x):               =>               return x*2
   return x*2                            f1 = new_fn(f1)
 ```
+
+#### 有时需要让装饰器自适应任何参数定义的函数，可以利用Python的*args和**kw，保证任意个数的参数总是能正常调用。
