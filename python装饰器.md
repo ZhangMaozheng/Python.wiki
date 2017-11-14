@@ -49,3 +49,27 @@ print test()
 [DEBUG] test()...
 None
 ```
+
+#### python中decorator的完善
+```
+def log(f):
+  def wrapper(*args, **kw):
+    print 'call...'
+    return f(*args, **kw)
+  return wrapper
+@log
+def f2(x):
+  pass
+print f2.__name__
+wrapper
+```
+如果f2是普通函数，一定输出f2,由于decorator返回的新函数的函数名已经不是'f2',而是@log内部定义的'wrapper'。这对于那些依赖函数名的代码就会失效。decorator还改变了函数的__doc__等其它属性。解决这样问题的办法除了把原函数的一些属性一个个复制到新函数中，就用Pyhont内置的functools。
+```
+import functools
+def log(f):
+  @functools.wraps(f)
+  def wrapper(*args, **kw):
+    print 'call...'
+    return f(*args, **kw)
+  return wrapper
+```
