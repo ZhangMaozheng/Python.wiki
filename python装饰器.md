@@ -31,7 +31,7 @@ def f1(x):               =>               return x*2
 
 #### 有时需要让装饰器自适应任何参数定义的函数，可以利用Python的*args和**kw，保证任意个数的参数总是能正常调用。
 
-##### 编写带有参数的decorator
+#### 编写带有参数的decorator
 ```
 def log(prefix):
   def log_decorator(f):
